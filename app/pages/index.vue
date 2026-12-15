@@ -159,6 +159,7 @@
               v-for="(activity, idx) in activities" 
               :key="idx"
               class="p-6 bg-white dark:bg-[#112830] rounded-2xl border border-gray-100 dark:border-white/10 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex items-start gap-4"
+              :class="{ 'md:col-span-2 md:w-[calc(50%-1rem)] md:mx-auto lg:col-span-1 lg:col-start-2 lg:w-auto lg:mx-0': idx === 6 }"
             >
               <div class="p-3.5 rounded-xl bg-[#10b481]/10 text-[#10b481] text-2xl font-bold shrink-0">
                 <i :class="activity.icon"></i>
@@ -396,6 +397,7 @@ const activities = computed(() => [
   { icon: "bx bx-qr-scan", title: t("activity4Title"), description: t("activity4Text") },
   { icon: "bx bx-file", title: t("activity5Title"), description: t("activity5Text") },
   { icon: "bx bx-cloud-light-rain", title: t("activity6Title"), description: t("activity6Text") },
+  { icon: "bx bx-diamond", title: t("activity7Title"), description: t("activity7Text") },
 ]);
 
 // Équipe — noms propres non traduits, rôle/description via i18n

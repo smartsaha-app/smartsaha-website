@@ -49,7 +49,7 @@
         </div>
 
         <!-- Grille des cartes de services -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div
             v-for="service in services"
             :key="service.id"
@@ -215,7 +215,7 @@
             <h4 class="text-base font-semibold text-gray-800 dark:text-white">{{ t("detailedDescription") }}</h4>
             <p class="text-sm leading-relaxed">{{ selectedService.fullDescription || selectedService.description }}</p>
 
-            <h4 class="text-base font-semibold text-gray-800 dark:text-white pt-2">{{ t("keyBenefits") }}</h4>
+            <h4 class="text-base font-semibold text-gray-800 dark:text-white pt-2">{{ selectedService.benefitsTitle || t("keyBenefits") }}</h4>
             <ul class="space-y-2">
               <li
                 v-for="(benefit, index) in selectedService.benefits"
@@ -328,6 +328,15 @@ const services = computed(() => [
     fullDescription: t("service3FullDesc"),
     features: [t("service3Feature1"), t("service3Feature2"), t("service3Feature3")],
     benefits: [t("service3Benefit1"), t("service3Benefit2"), t("service3Benefit3")],
+  },
+  {
+    id: 4,
+    icon: "bx bx-diamond",
+    title: t("service4Title"),
+    description: t("service4Desc"),
+    features: [t("service4Feature1"), t("service4Feature2"), t("service4Feature3")],
+    benefitsTitle: t("service4OtherTitle"),
+    benefits: [t("service4Other1"), t("service4Other2"), t("service4Other3"), t("service4Other4")],
   },
 ]);
 
